@@ -1,0 +1,98 @@
+#include<cstdio>
+using namespace std;
+int T,I,i,j,k,l,ll,n,m,p[10000],size[10000],f[400][400][400],sf[400][400],num[10000],*son[10000],v0[400],v1[400],t0[400],t1[400],rr,ans;
+int main()
+{
+	freopen("tree.in","r",stdin);
+	freopen("tree.out","w",stdout);
+	scanf("%d",&T);
+	for(I=1;I<=T;I++)
+	{
+		scanf("%d%d",&n,&m);
+		for(i=2;i<=n;i++)
+		{
+			scanf("%d",&p[i]);
+			num[p[i]]++;
+		}
+		for(i=1;i<=n;i++)
+		{
+			son[i]=new int[num[i]+1];
+			son[i][0]=0;
+		}
+		for(i=2;i<=n;i++)
+		{
+			son[p[i]][0]++;
+			son[p[i]][son[p[i]][0]]=i;
+		}
+		for(i=1;i<=n;i++)
+		size[i]=1;
+		for(i=n;i>1;i--)
+		size[p[i]]=size[p[i]]+size[i];
+		for(i=n;i>=1;i--)
+		{
+			for(ll=0;ll<=size[i];ll++)
+			{
+				rr=1;
+				v0[0]=-1000000000;
+				v0[1]=0;
+				v1[0]=-1000000000;
+				v1[1]=-1000000000;
+				if(ll==0)
+				v1[1]=0;
+				if(ll==1)
+				v1[0]=0;
+				for(j=1;j<=son[i][0];j++)
+				{
+					for(l=0;l<=rr+size[son[i][j]];l++)
+					{
+						t0[l]=-1000000000;
+						t1[l]=-1000000000;
+					}
+					for(k=0;k<=rr;k++)
+					for(l=0;l<=size[son[i][j]];l++)
+					{
+						if(v0[k]+sf[son[i][j]][l]>t0[k+l])
+						t0[k+l]=v0[k]+sf[son[i][j]][l];
+						if(v1[k]+sf[son[i][j]][l]>t1[k+l])
+						t1[k+l]=v1[k]+sf[son[i][j]][l];
+						if(size[son[i][j]]>=ll&&v0[k]+f[son[i][j]][ll][l]>t1[k+l])
+						t1[k+l]=v0[k]+f[son[i][j]][ll][l];
+					}
+					for(k=0;k<=rr+size[son[i][j]];k++)
+					{
+						v0[k]=t0[k];
+						v1[k]=t1[k];
+					}
+					rr=rr+size[son[i][j]];
+				}
+				for(j=0;j<=size[i];j++)
+				f[i][ll][j]=v1[j]+ll;
+			}
+			for(j=size[i];j>=1;j--)
+			for(k=0;k<size[i];k++)
+			if(f[i][k+1][j-1]<f[i][k][j]+1)
+			f[i][k+1][j-1]=f[i][k][j]+1;
+			for(j=0;j<=size[i];j++)
+			{
+				sf[i][j]=f[i][0][j];
+				for(k=1;k<=size[i];k++)
+				if(f[i][k][j]>sf[i][j])
+				sf[i][j]=f[i][k][j];
+			}
+		}
+		ans=0;
+		for(i=0;i<=n;i++)
+		if(f[1][i][0]>ans)
+		ans=f[1][i][0];
+		printf("%d\n",ans);
+		for(i=1;i<=n;i++)
+		{
+			delete [] son[i];
+			num[i]=0;
+		}
+	}
+	return 0; 
+}
+//!noip@Nov29,2025:dream
+//expected 48 pts
+//too hard for me

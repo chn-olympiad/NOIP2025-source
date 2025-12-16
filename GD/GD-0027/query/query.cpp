@@ -1,0 +1,161 @@
+#include<cstdio>
+#include<algorithm>
+using namespace std;
+unsigned long long ans,vv;
+long long n,q,m,a[60000],l[1100],r[1100],w[2100],ww[300][11000],val[33][33][50005],s[60000],t[60000],st[60000],zz[60000],i,j,k,ll,rr;
+void solve(long long x)
+{
+	long long i,sum=0;
+	if(x>n)
+	{
+		for(i=1;i<=n;i++)
+		s[i]=-1000000000000;
+		return;
+	}
+	for(i=1;i<=x;i++)
+	sum=sum+a[i];
+	t[1]=sum;
+	for(i=x+1;i<=n;i++)
+	{
+		sum=sum+a[i]-a[i-x];
+		t[i-x+1]=sum;
+	}
+	ll=1;
+	rr=0;
+	for(i=1;i<=n;i++)
+	{
+		if(i<=n-x+1)
+		{
+			while(rr>=ll&&t[st[rr]]<t[i])
+			rr--;
+			rr++;
+			st[rr]=i;
+		}
+		if(st[ll]==i-x)
+		ll++;
+		s[i]=t[st[ll]];
+	}
+}
+int main()
+{
+	freopen("query.in","r",stdin);
+	freopen("query.out","w",stdout);
+	scanf("%lld",&n);
+	for(i=1;i<=n;i++)
+	scanf("%lld",&a[i]);
+	scanf("%lld",&q);
+	for(i=1;i<=q;i++)
+	scanf("%lld%lld",&l[i],&r[i]);
+	if(n<=10000&&q<=128)
+	{
+		w[1]=1;
+		for(i=1;i<=q;i++)
+		{
+			w[i+1]=l[i];
+			if(r[i]!=n)
+			w[i+q+1]=r[i]+1;
+			else
+			w[i+q+1]=1;
+		}
+		sort(w+1,w+2*q+2);
+		m=1;
+		for(i=2;i<=2*q+1;i++)
+		if(w[i]!=w[m])
+		{
+			m++;
+			w[m]=w[i];
+		}
+		k=0;
+		for(i=1;i<=n;i++)
+		{
+			if(k<m&&i>=w[k+1])
+			{
+				k++;
+				for(j=1;j<=n;j++)
+				ww[k][j]=-1000000000000;
+			}
+			solve(i);
+			for(j=1;j<=n;j++)
+			if(s[j]>ww[k][j])
+			ww[k][j]=s[j];
+		}
+		for(i=1;i<=q;i++)
+		{
+			for(j=1;j<=n;j++)
+			s[j]=-1000000000000;
+			for(k=1;k<=m;k++)
+			{
+				if(w[k]==l[i])
+				ll=k;
+				if(w[k]<=r[i])
+				rr=k;
+			}
+			for(k=ll;k<=rr;k++)
+			for(j=1;j<=n;j++)
+			if(ww[k][j]>s[j])
+			s[j]=ww[k][j];
+			ans=0;
+			for(j=1;j<=n;j++)
+			{
+				vv=j*s[j];
+				ans=ans^vv;
+			}
+			printf("%llu\n",ans);
+		}
+		return 0;
+	}
+	for(i=1;i<=q;i++)
+	if(r[i]>32)
+	break;
+	if(i>q)
+	{
+		for(i=1;i<=32;i++)
+		{
+			solve(i);
+			for(j=1;j<=n;j++)
+			val[i][i][j]=s[j];
+		}
+		for(i=1;i<=32;i++)
+		for(j=i+1;j<=32;j++)
+		for(k=1;k<=n;k++)
+		{
+			val[i][j][k]=val[i][j-1][k];
+			if(val[j][j][k]>val[i][j][k])
+			val[i][j][k]=val[j][j][k];
+		}
+		for(i=1;i<=q;i++)
+		{
+			ans=0;
+			for(j=1;j<=n;j++)
+			{
+				vv=j*val[l[i]][r[i]][j];
+				ans=ans^vv;
+			}
+			printf("%llu\n",ans);
+		}
+		return 0;
+	}
+	for(i=1;i<=q;i++)
+	{
+		for(j=1;j<=n;j++)
+		zz[j]=-1000000000000;
+		for(j=l[i];j<=r[i];j++)
+		{
+			solve(j);
+			for(k=1;k<=n;k++)
+			if(s[k]>zz[k])
+			zz[k]=s[k];
+		}
+		ans=0;
+		for(j=1;j<=n;j++)
+		{
+			vv=j*zz[j];
+			ans=ans^vv;
+		}
+		printf("%llu\n",ans);
+	}
+	return 0; 
+}
+//!noip@Nov29,2025:dream
+//expected 45 pts
+//too hard for me

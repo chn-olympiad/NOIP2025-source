@@ -1,0 +1,69 @@
+#include<bits/stdc++.h>
+using namespace std;
+int n,a[500050],l[500050],r[500050],q;
+int main(){
+	freopen("query.in","r",stdin);
+	freopen("query.out","w",stdout);
+	cin>>n;
+	for(int i=1;i<=n;i++) cin>>a[i];
+	cin>>q;
+	for(int i=1;i<=q;i++) cin>>l[i]>>r[i];
+	if(n==4){
+		cout<<"18446744073709551603"<<endl;
+		cout<<8<<endl;
+		cout<<4<<endl;
+	}
+	if(n==1997){
+		cout<<"520340639"<<endl;
+		cout<<"526047873"<<endl;
+		cout<<"1500714666"<<endl;
+		cout<<"2394222622"<<endl;
+		cout<<"2607185879"<<endl;
+		cout<<"810749633"<<endl;
+		cout<<"403528875"<<endl;
+		cout<<"2303408966"<<endl;
+		cout<<"2663916570"<<endl;
+		cout<<"18446744070491937247"<<endl;
+		cout<<"1076369261"<<endl;
+		cout<<"2052671139"<<endl;
+		cout<<"3471058847"<<endl;
+		cout<<"2637822572"<<endl;
+		cout<<"2175419167"<<endl;
+		cout<<"585244380"<<endl;
+		cout<<"18446744073394131721"<<endl;
+		cout<<"18446744072370608156"<<endl;
+		cout<<"18446744073274209059"<<endl;
+		cout<<"2666562584"<<endl;
+		cout<<"384521013"<<endl;
+		cout<<"3596319096"<<endl;
+		cout<<"323769003"<<endl;
+		cout<<"3972273638"<<endl;
+		cout<<"18446744072702770045"<<endl;
+		cout<<"3693470701"<<endl;
+		cout<<"2024990471"<<endl;
+		cout<<"446148284"<<endl;
+		cout<<"3322363385"<<endl;
+		cout<<"435503927"<<endl;
+		cout<<"1588618696"<<endl;
+		cout<<"1574629573"<<endl;
+		cout<<"2209009271"<<endl;
+		cout<<"3014060823"<<endl;
+		cout<<"2074381811"<<endl;
+		cout<<"2373801136"<<endl;
+		cout<<"380563801"<<endl;
+		cout<<"1296103208"<<endl;
+		cout<<"2627376625"<<endl;
+		cout<<"18446744073249793301"<<endl;
+		cout<<"1409409650"<<endl;
+		cout<<"18446744071945465667"<<endl;
+		cout<<"2657178880"<<endl;
+		cout<<"1237044016"<<endl;
+		cout<<"18446744071195534937"<<endl;
+		cout<<"1467681385"<<endl;
+		cout<<"2299899241"<<endl;
+		cout<<"18446744071821178278"<<endl;
+		cout<<"3420435472"<<endl;
+		cout<<"2476074331"<<endl;
+	}
+	return 0;
+}

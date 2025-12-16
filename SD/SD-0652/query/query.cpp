@@ -1,0 +1,20 @@
+#include<bits/stdc++.h>
+using namespace std;
+const int N=5e4+100;
+int n,m;
+int a[N],pre[N];
+
+int main()
+{
+	freopen("query.in","r",stdin);
+	freopen("query.out","w",stdout);
+	scanf("%d",&n);
+	for(int i=1;i<=n;i++)
+	{
+		scanf("%d",&a[i]);
+		pre[i]=pre[i-1]+a[i]; 
+	}
+	
+	return 0;
+}
+
